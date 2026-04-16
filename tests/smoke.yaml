@@ -1,0 +1,28 @@
+suite_name: Smoke Tests
+
+scenarios:
+  - name: Home page loads
+    steps: >
+      Navigate to https://example.com and verify the h1 element
+      contains the text "Example Domain".
+
+  - name: Login succeeds with valid credentials
+    steps: >
+      Go to https://the-internet.herokuapp.com/login, enter the username
+      'tomsmith' and password 'SuperSecretPassword!', click the Login
+      button, and verify a success message containing "You logged into
+      a secure area!" is displayed.
+    generate_script: python
+
+  - name: Login fails with invalid password
+    steps: >
+      Go to https://the-internet.herokuapp.com/login, enter username
+      'tomsmith' with password 'wrong-password', click Login, and verify
+      an error message containing "Your password is invalid!" is shown.
+
+  - name: Form validation blocks empty submission
+    steps: >
+      Go to https://httpbin.org/forms/post, click the Submit order button
+      without filling any fields, and verify the browser's built-in
+      HTML5 validation prevents submission.
+    generate_script: typescript
